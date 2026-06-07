@@ -6,11 +6,55 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="css/main.css">
     <link rel="icon" href="img/flowers.png" type="image/x-icon">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@900&display=swap">
     <title>flowers</title>
+    <style>
+        .title-container {
+            position: absolute;
+            top: 15vh;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 100%;
+            text-align: center;
+            z-index: 999;
+            pointer-events: none;
+        }
+        .title-text {
+            font-family: 'Poppins', sans-serif;
+            font-size: 3.5rem;
+            font-weight: 900;
+            color: #fff;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.8), 0 0 20px #ff69b4, 0 0 30px #ff69b4, 0 0 40px #ff69b4;
+            opacity: 0;
+            animation: fadeInGlow 3s ease-in-out 4.5s forwards;
+            letter-spacing: 2px;
+        }
+        @keyframes fadeInGlow {
+            0% {
+                opacity: 0;
+                filter: blur(10px);
+                transform: scale(0.9);
+            }
+            100% {
+                opacity: 1;
+                filter: blur(0);
+                transform: scale(1);
+            }
+        }
+        @media screen and (max-width: 600px) {
+            .title-text {
+                font-size: 2rem;
+                padding: 0 20px;
+            }
+        }
+    </style>
 </head>
 <body class="container">
   <!-- Pembuat code: https://codepen.io/mdusmanansari/pen/BamepLe -->
     <div class="night"></div>
+    <div class="title-container">
+        <h1 class="title-text">Jazmine Rose Culiao</h1>
+    </div>
     <div class="flowers">
       <div class="flower flower--1">
         <div class="flower__leafs flower__leafs--1">

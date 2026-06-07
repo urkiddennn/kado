@@ -10,21 +10,82 @@
 </head>
 <body>
     <div class="greetings">
-    <!-- silahkan menambah kata sesuai keinginan dengan <span>text...</span -->
         <span>H</span>
-        <span>A</span>
+        <span>E</span>
         <span>L</span>
         <span>L</span>
         <span>O</span>
     </div>
     <div class="description">
-        <span>Aku ada hadiah spesial buat kamu!!</span>
+        <span>I have a special gift for you, Jazmine Rose Culiao!!</span>
     </div>
     <div class="button">
         <button>
-            <a href="flower.html">Klik disini</a>
+            <a href="flower.html" id="btn-link">Click here</a>
         </button>
-        
     </div>
+    <script>
+        const languages = [
+            {
+                greeting: "HELLO",
+                description: "I have a special gift for you, Jazmine Rose Culiao!!",
+                button: "Click here"
+            },
+            {
+                greeting: "안녕하세요",
+                description: "재스민 로즈 쿨리아오, 당신을 위해 특별한 선물을 준비했어요!",
+                button: "여기를 클릭하세요"
+            },
+            {
+                greeting: "你好",
+                description: "Jazmine Rose Culiao，我有一份特别的礼物要送给你！",
+                button: "点击这里"
+            },
+            {
+                greeting: "こんにちは",
+                description: "ジャスミン・ローズ・クリアオ、君に特別なプレゼントがあるよ！",
+                button: "ここをクリック"
+            }
+        ];
+
+        let currentIndex = 0;
+        const greetingsContainer = document.querySelector('.greetings');
+        const descriptionSpan = document.querySelector('.description span');
+        const buttonLink = document.getElementById('btn-link');
+
+        function changeLanguage() {
+            greetingsContainer.style.opacity = '0';
+            descriptionSpan.style.opacity = '0';
+            buttonLink.style.opacity = '0';
+            
+            setTimeout(() => {
+                const lang = languages[currentIndex];
+                
+                // Build greeting spans for glowing animation
+                greetingsContainer.innerHTML = lang.greeting.split('').map((char, index) => {
+                    return `<span style="animation-delay: ${index * 0.2}s">${char}</span>`;
+                }).join('');
+                
+                descriptionSpan.textContent = lang.description;
+                buttonLink.textContent = lang.button;
+                
+                greetingsContainer.style.opacity = '1';
+                descriptionSpan.style.opacity = '1';
+                buttonLink.style.opacity = '1';
+                
+                currentIndex = (currentIndex + 1) % languages.length;
+            }, 500);
+        }
+
+        // Set transitions
+        greetingsContainer.style.transition = 'opacity 0.5s ease-in-out';
+        descriptionSpan.style.transition = 'opacity 0.5s ease-in-out';
+        buttonLink.style.transition = 'opacity 0.5s ease-in-out';
+
+        // Initial run
+        changeLanguage();
+        // Cycle every 4 seconds
+        setInterval(changeLanguage, 4000);
+    </script>
 </body>
 </html>
